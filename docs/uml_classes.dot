@@ -1,0 +1,51 @@
+digraph LibraryUML {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.65", ranksep="1.0", splines=polyline, fontname="Times New Roman", labelloc=t, label="Диаграмма классов предметной области библиотеки", fontsize=18];
+  node [shape=plain, fontname="Times New Roman", fontsize=10];
+  edge [fontname="Times New Roman", fontsize=10, color="#333333", penwidth=1.2, arrowsize=0.8];
+
+  Author [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#EAF0F8"><B>Author</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- id: int<BR ALIGN="LEFT"/>- first_name: str<BR ALIGN="LEFT"/>- last_name: str<BR ALIGN="LEFT"/>- birth_date: date [0..1]<BR ALIGN="LEFT"/>- biography: str [0..1]</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT"></TD></TR>
+    </TABLE>>];
+  Category [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#EAF0F8"><B>Category</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- id: int<BR ALIGN="LEFT"/>- name: str<BR ALIGN="LEFT"/>- description: str [0..1]</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT"></TD></TR>
+    </TABLE>>];
+  Book [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#EAF0F8"><B>Book</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- id: int<BR ALIGN="LEFT"/>- title: str<BR ALIGN="LEFT"/>- isbn: str<BR ALIGN="LEFT"/>- publication_date: date [0..1]<BR ALIGN="LEFT"/>- available_copies: int</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ author_name(): str<BR ALIGN="LEFT"/>+ category_name(): str</TD></TR>
+    </TABLE>>];
+  User [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#EAF0F8"><B>User</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- id: int<BR ALIGN="LEFT"/>- email: str<BR ALIGN="LEFT"/>- password_hash: str<BR ALIGN="LEFT"/>- first_name: str<BR ALIGN="LEFT"/>- last_name: str<BR ALIGN="LEFT"/>- created_at: datetime</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT"></TD></TR>
+    </TABLE>>];
+  Loan [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#EAF0F8"><B>Loan</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- id: int<BR ALIGN="LEFT"/>- loan_date: datetime<BR ALIGN="LEFT"/>- due_date: datetime<BR ALIGN="LEFT"/>- return_date: datetime [0..1]<BR ALIGN="LEFT"/>- status: LoanStatus</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT"></TD></TR>
+    </TABLE>>];
+  LoanStatus [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#F5F0E6"><B>&lt;&lt;enumeration&gt;&gt;<BR/>LoanStatus</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">ACTIVE<BR ALIGN="LEFT"/>RETURNED<BR ALIGN="LEFT"/>OVERDUE</TD></TR>
+    </TABLE>>];
+
+  {rank=same; Author; Category}
+  {rank=same; Book; User}
+  {rank=same; Loan; LoanStatus}
+
+  Author -> Book [dir=none, taillabel="0..1", headlabel="0..*", minlen=2];
+  Category -> Book [dir=none, taillabel="0..1", headlabel="0..*", minlen=2];
+  Book -> Loan [dir=none, taillabel="1", headlabel="0..*", minlen=2];
+  User -> Loan [dir=none, taillabel="1", headlabel="0..*", minlen=2];
+  Loan -> LoanStatus [style=dashed, arrowhead=vee, label="uses", constraint=false];
+}

@@ -1,0 +1,53 @@
+
+digraph ERD {
+  graph [rankdir=LR, splines=ortho, nodesep=0.55, ranksep=0.8, bgcolor="white", pad=0.2];
+  node [shape=plain, fontname="Times New Roman", fontsize=11];
+  edge [fontname="Times New Roman", fontsize=10, color="#333333", arrowsize=0.8];
+  authors [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#E8EEF7"><B>authors</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT">first_name</TD></TR>
+      <TR><TD ALIGN="LEFT">last_name</TD></TR>
+      <TR><TD ALIGN="LEFT">birth_date, biography</TD></TR>
+    </TABLE>>];
+  categories [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#E8EEF7"><B>categories</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT">name (unique)</TD></TR>
+      <TR><TD ALIGN="LEFT">description</TD></TR>
+    </TABLE>>];
+  books [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#E8EEF7"><B>books</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT">title, isbn (unique)</TD></TR>
+      <TR><TD ALIGN="LEFT">publication_date</TD></TR>
+      <TR><TD ALIGN="LEFT">available_copies</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> author_id (nullable)</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> category_id (nullable)</TD></TR>
+    </TABLE>>];
+  users [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#E8EEF7"><B>users</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT">email (unique)</TD></TR>
+      <TR><TD ALIGN="LEFT">password_hash</TD></TR>
+      <TR><TD ALIGN="LEFT">first_name, last_name</TD></TR>
+      <TR><TD ALIGN="LEFT">created_at</TD></TR>
+    </TABLE>>];
+  loans [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#E8EEF7"><B>loans</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> book_id</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> user_id</TD></TR>
+      <TR><TD ALIGN="LEFT">loan_date, due_date</TD></TR>
+      <TR><TD ALIGN="LEFT">return_date, status</TD></TR>
+    </TABLE>>];
+  authors -> books [label="0..1 : 0..*"];
+  categories -> books [label="0..1 : 0..*"];
+  books -> loans [label="1 : 0..*"];
+  users -> loans [label="1 : 0..*"];
+}
